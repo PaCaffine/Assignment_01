@@ -123,7 +123,7 @@
     if (!Number.isInteger(count) || count < 0 || count > 1000) return;
     if (count === 0) { users = []; results.innerHTML = ''; return; }
 
-    fetch(`https://randomuser.me/api/?results=${count}&inc=name,gender,email,location,picture,phone,cell,dob&noinfo=true`)
+    fetch(`http://localhost:3000/api?results=${count}`)
       .then(response => response.json())
       .then(data => {
         users = data.results || [];
